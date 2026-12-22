@@ -1,0 +1,195 @@
+/* ============================================================
+   7CARD Imprenta — Capa temática navideña (sin alterar el diseño base)
+   Incluye: copos de nieve cayendo, gorro navideño en el logo,
+   listones y objetos decorativos de Navidad.
+   ============================================================ */
+
+/* ---------- Copos de nieve en el fondo ---------- */
+.snow-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:45;
+}
+
+/* ---------- Gorro navideño sobre el logo ---------- */
+.logo-wrap{
+  position:relative;
+  display:inline-block;
+  line-height:0;
+}
+.footer__brand .logo-wrap{
+  width:min(330px,100%);
+  max-width:100%;
+}
+.footer__brand .logo-wrap img{
+  width:100%;
+  height:auto;
+}
+.santa-hat{
+  position:absolute;
+  left:27.6%;
+  top:-14%;
+  width:21%;
+  height:auto;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));
+  z-index:2;
+}
+
+/* ---------- Cinta superior con detalle de listón ---------- */
+.topbar--xmas{
+  background:linear-gradient(90deg,#b81822 0%,var(--red) 50%,#b81822 100%);
+  border-bottom:2px solid #f4c95d;
+}
+.topbar--xmas .xmas-icon{
+  width:16px;
+  height:16px;
+  display:inline-block;
+  vertical-align:-3px;
+  margin-right:4px;
+}
+
+/* ---------- Objetos navideños y listones ---------- */
+.hero__visual{
+  position:relative;
+}
+.xmas-ribbon-corner{
+  position:absolute;
+  top:14px;
+  left:-6px;
+  z-index:4;
+  background:linear-gradient(135deg,#d61c27,#a3121c);
+  color:#fff;
+  font:800 12px/1 var(--f-head);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:8px 16px 8px 14px;
+  border-radius:0 4px 4px 0;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);
+  border-left:3px solid #f4c95d;
+  pointer-events:none;
+}
+.xmas-ribbon-corner::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  border-top:6px solid #6b0a10;
+  border-left:6px solid transparent;
+}
+
+/* Adornos colgantes / esquineros contenidos */
+.split.card,.board,.cta__box{
+  position:relative;
+}
+.xmas-ornaments{
+  position:absolute;
+  top:0;
+  right:18px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  pointer-events:none;
+  z-index:3;
+}
+.xmas-ornament{
+  width:34px;
+  height:auto;
+  transform-origin:top center;
+  animation:xmas-sway 4.4s ease-in-out infinite;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));
+}
+.xmas-ornament--b{
+  width:28px;
+  animation-delay:-1.8s;
+  animation-duration:5.2s;
+}
+@keyframes xmas-sway{
+  0%,100%{transform:rotate(-3deg)}
+  50%{transform:rotate(3deg)}
+}
+
+/* Listones festivos con moño en encabezados y CTA */
+.xmas-bow-badge{
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:72px;
+  height:auto;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));
+  z-index:3;
+}
+.board__head{
+  position:relative;
+}
+.xmas-garland-line{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:6px;
+  background:repeating-linear-gradient(
+    -45deg,
+    #c71b26 0 12px,
+    #f6f4f0 12px 18px,
+    #1e6b3a 18px 30px,
+    #f4c95d 30px 36px
+  );
+  pointer-events:none;
+}
+.xmas-corner-holly{
+  position:absolute;
+  bottom:12px;
+  right:14px;
+  width:56px;
+  height:auto;
+  pointer-events:none;
+  opacity:.95;
+  z-index:2;
+}
+.xmas-corner-holly--tl{
+  top:12px;
+  left:14px;
+  bottom:auto;
+  right:auto;
+  transform:rotate(-12deg);
+}
+
+/* Listón decorativo en la tarjeta CTA */
+.cta__box{
+  overflow:visible;
+  border-top:4px solid #f4c95d;
+}
+.xmas-gifts{
+  position:absolute;
+  bottom:10px;
+  left:16px;
+  width:58px;
+  height:auto;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.28));
+}
+
+/* Detalle sutil de listón dorado en tarjetas de Navidad */
+.pcard__tag{
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+
+@media (max-width:620px){
+  .xmas-ornaments{right:10px;gap:6px}
+  .xmas-ornament{width:26px}
+  .xmas-ornament--b{width:22px}
+  .xmas-corner-holly,.xmas-gifts{width:42px;opacity:.9}
+  .xmas-bow-badge{width:56px;top:-11px}
+  .xmas-ribbon-corner{font-size:11px;padding:6px 12px;left:-4px;top:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .snow-canvas{display:none}
+  .xmas-ornament{animation:none!important}
+}
